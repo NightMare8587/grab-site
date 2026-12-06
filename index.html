@@ -3,13 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab</title>
-<meta name="description" content="Paste a link, tap download. A notification-first video downloader for Android.">
-<style>
-  :root{color-scheme:light dark;--bg:#fff;--fg:#111}
-  @media (prefers-color-scheme:dark){:root{--bg:#0d0d0d;--fg:#f2f2f2}}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:0 16px;text-align:center}
-</style>
+<title>Grab: paste a link, tap download</title>
+<meta name="description" content="Grab is a notification-first video downloader for Android. Paste a link in your notification, share to Grab, or press volume three times.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Grab: paste a link, tap download">
+<meta property="og:description" content="A notification-first video downloader for Android.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
-<body><main><h1>Grab</h1><p>Paste a link. Tap download. Coming soon.</p></main></body>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4l4 4"/><path d="M5 12v7h14v-7"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-pill">
+    <a class="logo" href="#top" aria-label="Grab home"><span class="logo-mark"><svg class="i"><use href="#i-down"/></svg></span>Grab</a>
+    <nav aria-label="Primary"><ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul></nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+    <a class="btn btn-accent is-off" href="#install" aria-disabled="true">Download soon</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<section class="hero" id="top">
+  <span class="badge"><svg class="i"><use href="#i-phone"/></svg>Android app</span>
+  <h1>Paste a link. Tap download.</h1>
+  <p class="lede">Grab lives in your notification shade. Paste a video link into it, or share to Grab from any app, and the video lands in your gallery. No browser, no ads.</p>
+  <div class="hero-cta">
+    <a class="btn btn-accent btn-lg is-off" href="#install" aria-disabled="true">Download APK, coming soon</a>
+    <a class="btn btn-light btn-lg" href="#how">How it works</a>
+  </div>
+  <ul class="trust">
+    <li><svg class="i"><use href="#i-check"/></svg>Free</li>
+    <li><svg class="i"><use href="#i-check"/></svg>Runs on your phone</li>
+    <li><svg class="i"><use href="#i-check"/></svg>No account</li>
+  </ul>
+
+  <div class="stage">
+    <div class="phone" role="img" aria-label="A phone notification with a link field and a Download button, and a download in progress">
+      <div class="phone-screen">
+        <div class="clock">9:41</div>
+        <div class="notif">
+          <div class="notif-top"><i></i>Grab</div>
+          <div class="notif-field">https://youtu.be/…</div>
+          <span class="notif-btn">Download</span>
+        </div>
+        <div class="notif done">
+          <div class="notif-top"><i></i>Grab · Downloading</div>
+          <b>Saving to Movies/Grab</b>
+          <div class="bar"><b></b></div>
+        </div>
+      </div>
+    </div>
+    <p class="stage-cap">Illustration of the notification. The app is in development.</p>
+  </div>
+
+  <div class="minis">
+    <article class="mini"><div class="dot"><svg class="i"><use href="#i-bell"/></svg></div><h3>Notification first</h3><p>Paste into the notification and download without opening the app.</p></article>
+    <article class="mini"><div class="dot"><svg class="i"><use href="#i-share"/></svg></div><h3>Share to Grab</h3><p>Use the share sheet in any app. The download starts on its own.</p></article>
+    <article class="mini"><div class="dot"><svg class="i"><use href="#i-vol"/></svg></div><h3>Volume three times</h3><p>Copy a link, press a volume key three times, and it downloads.</p></article>
+  </div>
+</section>
+
+<section id="how">
+  <p class="eyebrow">How it works</p>
+  <h2>Three ways in, one place out</h2>
+  <p class="sub">Every route ends the same way: the file is saved to Movies/Grab and shows up in your gallery.</p>
+  <div class="steps">
+    <div class="step"><div class="dot"><svg class="i"><use href="#i-bell"/></svg></div><h3>Paste in the notification</h3><p>Pull down the shade, paste the link into the Grab field and tap Download.</p></div>
+    <div class="step"><div class="dot"><svg class="i"><use href="#i-share"/></svg></div><h3>Or share from any app</h3><p>In Instagram, YouTube or a browser, tap Share and choose Grab.</p></div>
+    <div class="step"><div class="dot"><svg class="i"><use href="#i-down"/></svg></div><h3>Find it in your gallery</h3><p>Progress shows in the notification. When it finishes, the video is in Movies/Grab.</p></div>
+  </div>
+  <div class="note"><strong>Respect the creator.</strong> Grab is for saving content you own or have permission to save. You are responsible for following the terms of the sites you download from and the law where you live.</div>
+</section>
+
+<section id="install">
+  <p class="eyebrow">Install</p>
+  <h2>Installed from this site, not the Play Store</h2>
+  <p class="sub">Grab is sideloaded, so Android asks for a few permissions first. The download opens soon.</p>
+  <div class="steps">
+    <div class="step"><div class="dot"><svg class="i"><use href="#i-down"/></svg></div><h3>1. Download the APK</h3><p>The signed file will be on this page. Open it and allow installs from your browser when Android asks.</p></div>
+    <div class="step"><div class="dot"><svg class="i"><use href="#i-shield"/></svg></div><h3>2. Allow restricted settings</h3><p>On Android 13 and newer, open App info, tap the three dots and choose Allow restricted settings. This is needed for the volume shortcut.</p></div>
+    <div class="step"><div class="dot"><svg class="i"><use href="#i-vol"/></svg></div><h3>3. Turn on the volume shortcut</h3><p>Optional. In Accessibility settings, enable Grab. It only listens for three quick volume presses.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2>Questions</h2>
+  <div class="faq" style="margin-top:32px">
+    <details><summary>Why isn't it on the Play Store?</summary><p>Google Play does not allow apps that download from services like YouTube. Grab is installed directly from this site instead.</p></details>
+    <details><summary>Why does it need an accessibility permission?</summary><p>Only for the optional volume shortcut. It counts three quick volume presses and does nothing else. Share and notification downloads work without it.</p></details>
+    <details><summary>Does it need an account or collect data?</summary><p>No account. Downloads happen on your phone. Grab does not upload your links or files.</p></details>
+    <details><summary>Which sites work?</summary><p>Grab uses yt-dlp, which supports a very large list of sites. Sites change often, so the downloader updates itself regularly.</p></details>
+    <details><summary>Does it work on iPhone?</summary><p>No. Grab is Android only.</p></details>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark"><svg class="i"><use href="#i-down"/></svg></span>Grab</a>
+      <p>A notification-first video downloader for Android.</p>
+    </div>
+  </div>
+  <div class="foot-base">© Grab. Part of <a href="https://pulkit.club">pulkit.club</a>.</div>
+</footer>
+
+</div>
+</main>
+<script>
+document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}});
+</script>
+</body>
 </html>
