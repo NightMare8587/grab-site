@@ -45,19 +45,21 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .btn-lg { min-height: 52px; padding: 0 28px; font-size: 16px; }
 .is-off { opacity: .55; cursor: default; pointer-events: none; }
 
-.hero { padding: 132px 0 0; text-align: center; }
+.hero { padding: 120px 0 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+.hero-copy { text-align: left; }
 .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 10px; font-size: 14px; font-weight: 500; color: var(--muted); box-shadow: var(--shadow); }
 .badge svg { width: 16px; height: 16px; color: var(--accent); }
-h1 { font-weight: 500; font-size: clamp(40px, 7vw, 80px); line-height: 1.02; letter-spacing: -.04em; margin: 22px auto 20px; max-width: 14ch; text-wrap: balance; }
-.lede { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 54ch; margin: 0 auto 32px; text-wrap: pretty; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+h1 { font-weight: 500; font-size: clamp(40px, 7vw, 80px); line-height: 1.02; letter-spacing: -.04em; margin: 22px 0 20px; max-width: 12ch; text-wrap: balance; }
+.lede { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 46ch; margin: 0 0 32px; text-wrap: pretty; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
 .trust li { display: inline-flex; align-items: center; gap: 6px; }
 .trust svg { width: 16px; height: 16px; color: var(--ok); }
 
-.stage { background: var(--stage); border-radius: 36px; margin-top: 64px; padding: 64px 32px 56px; overflow: hidden; }
+.stage { background: var(--stage); border-radius: 36px; padding: 44px 24px 28px; overflow: hidden; }
 :root[data-theme="dark"] .stage { border: 1px solid var(--line); }
-.stage-cap { color: #8d8f98; font-size: 13px; text-align: center; margin: 28px 0 0; }
+.stage-cap { color: #8d8f98; font-size: 13px; text-align: center; margin: 22px 0 0; }
 .phone { width: 260px; aspect-ratio: 9 / 18.5; margin: 0 auto; background: #111; border: 8px solid #1c1d21; border-radius: 40px; box-shadow: 0 30px 60px rgba(0,0,0,.55); overflow: hidden; position: relative; }
 .phone::before { content: ""; position: absolute; top: 9px; left: 50%; width: 70px; height: 19px; transform: translateX(-50%); background: #000; border-radius: 12px; z-index: 3; }
 .phone-screen { position: absolute; inset: 0; background: linear-gradient(160deg, #20233a, #0e0f1a); padding: 52px 12px 12px; text-align: left; }
@@ -71,7 +73,7 @@ h1 { font-weight: 500; font-size: clamp(40px, 7vw, 80px); line-height: 1.02; let
 .bar { height: 5px; border-radius: 3px; background: #dcdee3; margin-top: 8px; overflow: hidden; }
 .bar b { display: block; width: 62%; height: 100%; background: var(--accent); }
 
-.minis { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 72px; }
+.minis { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 48px; }
 .mini { background: var(--surface); border-radius: 24px; padding: 26px 22px; text-align: center; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .dot { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; margin: 0 auto 16px; }
 .mini h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
@@ -99,4 +101,5 @@ details p { color: var(--muted); margin: 0 0 16px; }
 .foot-top { display: flex; flex-wrap: wrap; gap: 32px 56px; justify-content: space-between; }
 .foot p { color: var(--muted); font-size: 15px; margin: 12px 0 18px; max-width: 380px; }
 .foot-base { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) { .hero { padding-top: 104px; } .hero-grid { grid-template-columns: 1fr; gap: 36px; } .hero-copy { text-align: center; } .hero-copy h1 { margin-inline: auto; } .lede { margin-inline: auto; } .hero-cta, .trust { justify-content: center; } }
 @media (max-width: 520px) { .stage { padding: 48px 16px 40px; } .foot { padding: 32px 22px 24px; } }
